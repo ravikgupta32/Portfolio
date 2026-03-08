@@ -1,0 +1,111 @@
+<section id="contact" class="section contact-section">
+      <div class="container grid-container">
+        
+        <!-- Contact Info -->
+        <div class="contact-info" appScrollReveal [delay]="200">
+          <h2 class="section-title">
+            Let's <span class="text-glow-cyan">Connect</span>
+          </h2>
+          <p class="subtitle">
+            I'm currently looking for new opportunities. Whether you have a question, a project idea, 
+            or just want to say hi, I'll try my best to get back to you!
+          </p>
+          
+          <div class="info-items">
+            <a href="mailto:ravikgupta32@gmail.com" class="info-item glass-panel" appMagnetic [strength]="10">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon text-glow-gold"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              <span>ravikgupta32&#64;gmail.com</span>
+            </a>
+            
+            <a href="tel:+917425085582" class="info-item glass-panel" appMagnetic [strength]="10">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon text-glow-cyan"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              <span>+91-7425085582</span>
+            </a>
+
+            <div class="info-item glass-panel">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon text-glow-gold"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span>Bangalore, India</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="form-wrapper glass-panel" appScrollReveal [delay]="400">
+          @if (isSubmitted()) {
+            <div class="success-message">
+              <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              <h3>Message Sent!</h3>
+              <p>Thank you for reaching out. I will get back to you shortly.</p>
+              <button class="btn btn-primary" (click)="resetForm()">Send Another</button>
+            </div>
+          } @else if (hasError()) {
+            <div class="success-message" style="border-color: rgba(255, 184, 48, 0.3);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+              <h3 class="text-glow-gold">Submission Failed</h3>
+              <p>Oops! Something went wrong trying to send your message. Please try again or email me directly.</p>
+              <button class="btn btn-primary" (click)="resetForm()">Try Again</button>
+            </div>
+          } @else {
+            <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact-form">
+              <div class="form-group">
+                <label for="name">Name <span class="required">*</span></label>
+                <input 
+                  type="text" 
+                  id="name" 
+                  formControlName="name" 
+                  class="form-control"
+                  [class.invalid]="contactForm.get('name')?.invalid && contactForm.get('name')?.touched"
+                  placeholder="John Doe"
+                >
+                @if (contactForm.get('name')?.invalid && contactForm.get('name')?.touched) {
+                  <span class="error-msg text-glow-gold">Name is required</span>
+                }
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email <span class="required">*</span></label>
+                <input 
+                  type="email" 
+                  id="email" 
+                  formControlName="email" 
+                  class="form-control"
+                  [class.invalid]="contactForm.get('email')?.invalid && contactForm.get('email')?.touched"
+                  placeholder="john@example.com"
+                >
+                @if (contactForm.get('email')?.hasError('required') && contactForm.get('email')?.touched) {
+                  <span class="error-msg text-glow-gold">Email is required</span>
+                }
+                @if (contactForm.get('email')?.hasError('email') && contactForm.get('email')?.touched) {
+                  <span class="error-msg text-glow-gold">Please enter a valid email address</span>
+                }
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message <span class="required">*</span></label>
+                <textarea 
+                  id="message" 
+                  formControlName="message" 
+                  class="form-control"
+                  rows="5"
+                  [class.invalid]="contactForm.get('message')?.invalid && contactForm.get('message')?.touched"
+                  placeholder="Hello Ravi, I'd like to discuss..."
+                ></textarea>
+                @if (contactForm.get('message')?.invalid && contactForm.get('message')?.touched) {
+                  <span class="error-msg text-glow-gold">Message is required</span>
+                }
+              </div>
+
+              <button 
+                type="submit" 
+                class="btn btn-primary submit-btn" 
+                [disabled]="contactForm.invalid || isSubmitting()"
+                appMagnetic [strength]="20"
+              >
+                {{ isSubmitting() ? 'Sending...' : 'Send Message' }}
+              </button>
+            </form>
+          }
+        </div>
+
+      </div>
+    </section>

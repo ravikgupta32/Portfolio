@@ -1,0 +1,175 @@
+.section-header {
+      margin-bottom: var(--space-lg);
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      margin-bottom: var(--space-md);
+      span { color: var(--accent-gold); }
+    }
+
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+
+    .filter-btn {
+      padding: 0.5rem 1.2rem;
+      border-radius: 20px;
+      color: var(--text-secondary);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      transition: all var(--transition-fast);
+      border: 1px solid var(--glass-border);
+      
+      &:hover {
+        color: var(--text-primary);
+        border-color: rgba(0, 229, 255, 0.3);
+      }
+      
+      &.active {
+        background: rgba(0, 229, 255, 0.15);
+        color: var(--accent-cyan);
+        border-color: var(--accent-cyan);
+        box-shadow: 0 0 10px var(--accent-cyan-glow);
+      }
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+
+    @media (min-width: 768px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .projects-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: 16px;
+      overflow: hidden;
+      height: 100%;
+      position: relative;
+      
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+        opacity: 0;
+        transition: opacity var(--transition-short);
+      }
+      
+      &:hover::before { opacity: 1; }
+      
+      &.featured {
+        grid-column: 1 / -1;
+        
+        .card-content {
+          padding: var(--space-lg);
+        }
+        
+        .project-title {
+          font-size: 2.5rem;
+        }
+        
+        &::before {
+          background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+          opacity: 1;
+        }
+        
+        @media (min-width: 768px) {
+          flex-direction: row;
+        }
+      }
+    }
+
+    .card-content {
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--accent-gold);
+      border: 1px solid var(--accent-gold);
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      margin-bottom: var(--space-sm);
+    }
+
+    .project-title {
+      font-size: 1.5rem;
+      margin-bottom: var(--space-xs);
+      color: var(--text-primary);
+    }
+
+    .project-desc {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: var(--space-md);
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: auto;
+      border-top: 1px solid var(--glass-border);
+      padding-top: var(--space-sm);
+    }
+
+    .tags-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      
+      .tag-text {
+        font-size: 0.75rem;
+        color: var(--accent-cyan);
+      }
+    }
+
+    .action-links {
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .icon-link {
+      color: var(--text-secondary);
+      transition: color var(--transition-fast), transform var(--transition-fast);
+      
+      &:hover {
+        color: var(--accent-cyan);
+        transform: translateY(-2px);
+        filter: drop-shadow(0 0 5px var(--accent-cyan-glow));
+      }
+    }
+
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--text-muted);
+      padding: var(--space-xl) 0;
+    }

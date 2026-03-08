@@ -1,0 +1,33 @@
+<section id="skills" class="section">
+      <div class="container relative-container">
+        
+        <div class="section-header" appScrollReveal>
+          <h2 class="section-title">Technical <span class="text-glow-cyan">Skills</span></h2>
+          <p class="section-subtitle">Technologies and tools I work with daily</p>
+        </div>
+
+        <div class="skills-grid">
+          @for (group of skillGroups; track group.category; let i = $index) {
+            <div 
+              class="skill-panel glass-panel" 
+              appScrollReveal [delay]="i * 150"
+              appFloating [distance]="'10px'" [duration]="3 + (i * 0.5)" [delay]="i * 0.2"
+            >
+              <h3 class="category-title text-glow-gold">{{ group.category }}</h3>
+              
+              <div class="badges-container">
+                @for (skill of group.skills; track skill; let j = $index) {
+                  <span 
+                    class="skill-badge" 
+                    [style.animation-delay]="(i * 150 + j * 50) + 'ms'"
+                  >
+                    {{ skill }}
+                  </span>
+                }
+              </div>
+            </div>
+          }
+        </div>
+
+      </div>
+    </section>

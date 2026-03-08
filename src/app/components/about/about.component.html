@@ -1,0 +1,60 @@
+<section id="about" class="section about-section">
+      <div class="container grid-container">
+        
+        <!-- Image / Avatar Column -->
+        <div class="image-col" appScrollReveal [delay]="200">
+          <div class="avatar-container" appFloating [distance]="'20px'" [duration]="4">
+            <div class="glow-ring"></div>
+            <!-- Placeholder for Avatar -->
+            <div class="avatar-placeholder glass-panel">
+              <span class="initials text-glow-cyan">RKG</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content Column -->
+        <div class="content-col" appScrollReveal [delay]="400">
+          <h2 class="section-title">
+            <span class="text-glow-cyan">About</span> Me
+          </h2>
+          
+          <div class="about-text glass-panel">
+            <p>
+              Greetings! I'm Ravi Kumar Gupta, a passionate .NET Full Stack Developer based in Bangalore, India. 
+              With over 2.5 years of experience, I specialize in architecting highly scalable 
+              backend systems and developing modern enterprise applications.
+            </p>
+            <p>
+              I thrive on translating complex high-level designs into robust technical implementations 
+              using C#, .NET Core, and Entity Framework. I'm also deeply interested in Cloud technologies,
+              holding a Microsoft Azure Fundamentals (AZ-900) certification, and I actively integrate AI-assisted 
+              coding tools to optimize my workflow.
+            </p>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="stats-grid">
+            <div class="stat-card glass-panel" appScrollReveal [delay]="500">
+              <div class="stat-value text-glow-gold" #statCounter data-target="2.5">0</div>
+              <div class="stat-label">Years Exp.</div>
+            </div>
+            
+            <div class="stat-card glass-panel" appScrollReveal [delay]="600">
+              <div class="stat-value text-glow-cyan" #statCounter data-target="15">0</div>
+              <div class="stat-label">Projects</div>
+            </div>
+
+            <div class="stat-card glass-panel" appScrollReveal [delay]="700">
+              <div class="stat-value text-glow-gold" #statCounter data-target="99.9">0</div>
+              <div class="stat-label">% Uptime Sys</div>
+            </div>
+            
+            <div class="stat-card glass-panel" appScrollReveal [delay]="800">
+              <div class="stat-value text-glow-cyan" #statCounter data-target="30">0</div>
+              <div class="stat-label">% Velocity Boost</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
